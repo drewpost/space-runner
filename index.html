@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eddie Space Runner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0f1e 0%, #1a1a3e 50%, #0d1525 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #64b5f6, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(100, 181, 246, 0.5);
+        }
+        
+        .controls {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .control-group {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .control-group h3 {
+            color: #00e5ff;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .control-group p {
+            color: #b0bec5;
+            font-size: 0.9rem;
+        }
+        
+        #canvas-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(100, 181, 246, 0.3), 0 0 80px rgba(0, 229, 255, 0.1);
+            border: 2px solid rgba(100, 181, 246, 0.3);
+        }
+        
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top-color: #00e5ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        #loading p {
+            color: #b0bec5;
+        }
+        
+        iframe {
+            border: none;
+            display: block;
+        }
+        
+        .footer {
+            margin-top: 15px;
+            color: #607d8b;
+            font-size: 0.85rem;
+        }
+        
+        .footer a {
+            color: #64b5f6;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hide loading when game loads */
+        iframe:not([src=""]) ~ #loading {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Eddie Space Runner 🛸</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <h3>Movement</h3>
+                <p>Arrow Keys</p>
+            </div>
+            <div class="control-group">
+                <h3>Shoot</h3>
+                <p>W / A / S / D</p>
+            </div>
+            <div class="control-group">
+                <h3>Shop</h3>
+                <p>TAB</p>
+            </div>
+        </div>
+        
+        <div id="canvas-container">
+            <div id="loading">
+                <div class="spinner"></div>
+                <p>Loading game...</p>
+            </div>
+            <iframe 
+                id="game-frame"
+                src="build/web/index.html" 
+                width="1200" 
+                height="800"
+                allowfullscreen>
+            </iframe>
+        </div>
+        
+        <p class="footer">
+            Built with <a href="https://pygame.org" target="_blank">Pygame</a> & 
+            <a href="https://pygame-web.github.io/" target="_blank">Pygbag</a>
+        </p>
+    </div>
+
+    <script>
+        // Hide loading spinner once iframe loads
+        document.getElementById('game-frame').addEventListener('load', function() {
+            document.getElementById('loading').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
